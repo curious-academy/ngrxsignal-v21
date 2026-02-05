@@ -1,0 +1,12 @@
+<h1> Meteo</h1>
+
+@let item = currentWeather();
+
+@if(loading()) {
+  <p>Loading...</p>
+}
+
+@if(item) {
+  <p>Temperature: {{ item.temperature_2m }}</p>
+  <p>Condition: {{ item.wind_speed_10m }}</p>
+}
