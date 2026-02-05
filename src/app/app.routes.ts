@@ -11,7 +11,6 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: HomePage,
-    providers: [ AfternoonStore]
+    component: HomePage
   }
 ];

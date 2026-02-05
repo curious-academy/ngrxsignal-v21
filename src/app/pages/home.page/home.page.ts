@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AfternoonStore } from '../../features/afternoons/store';
 
 @Component({
   selector: 'app-home.page',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './home.page.css',
 })
 export class HomePage {
-
+  private readonly store = inject(AfternoonStore); // fail
 }
