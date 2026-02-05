@@ -1,6 +1,6 @@
-import { patchState, signalStore, withComputed, withHooks, withState } from "@ngrx/signals";
+import { patchState, signalStore, withComputed, withHooks, withMethods, withState } from "@ngrx/signals";
 import { Weather } from "../models/weather";
-import { Events, on, withEventHandlers, withReducer } from "@ngrx/signals/events";
+import { Dispatcher, Events, on, withEventHandlers, withReducer } from "@ngrx/signals/events";
 import { computed, inject } from "@angular/core";
 import { GetCurrentWeatherInfra } from "../services/get-current-weather.infra";
 import { weatherEvents } from "./weather.events";
@@ -27,6 +27,11 @@ export const WeatherStore = signalStore(
   withComputed(store => ({
     currentItem: computed(() => store.item().current),
   })),
+  withMethods((store, dispatcher = inject(Dispatcher)) => ({
+    load(): void {
+      dispatcher.dispatch(weatherEvents.get());
+    }
+  })),
   withReducer(
     on(weatherEvents.loadedSuccess, (event, state) => ({
       ...state,
@@ -51,7 +56,7 @@ export const WeatherStore = signalStore(
                     })),
   withHooks({
     onInit(store) {
-
+      setInterval(() => store.load(), 900);
     }
   })
 );

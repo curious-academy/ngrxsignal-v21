@@ -16,7 +16,7 @@ export class DisplayCurrentWeather implements OnInit {
   protected readonly loading = this.weatherStore.loading;
 
   ngOnInit(): void {
-    this.dispatcher.dispatch(weatherEvents.get());
+    //this.dispatcher.dispatch(weatherEvents.get());
   }
 
 }
