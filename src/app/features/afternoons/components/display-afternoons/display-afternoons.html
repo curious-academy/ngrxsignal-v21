@@ -1,0 +1,15 @@
+@let items = list();
+
+<div>
+  Premier élément
+  <input type="text" [value]="firstElement().status" />
+</div>
+
+@for (item of items; track item.id) {
+  <div>
+    {{ item.date }} - {{ item.status }} - {{ item.gamesPlayed }}
+  </div>
+}
+@empty {
+  <div>No afternoons to display.</div>
+}
