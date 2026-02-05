@@ -1,6 +1,8 @@
 import { patchState, signalStore, withComputed, withHooks, withLinkedState, withMethods, withState } from "@ngrx/signals";
 import { Afternoon } from "../models/afternoon";
 import { computed } from "@angular/core";
+import { on, withReducer } from "@ngrx/signals/events";
+import { afternoonEvents } from "./afternoons.events";
 
 export interface AfternoolsState {
   items: Afternoon[];
@@ -35,6 +37,18 @@ export const AfternoonStore = signalStore(
       patchState(store, getDefaultListState());
     }
   })
+  ),
+  withReducer(
+    on(afternoonEvents.loadedSuccess, (event, state) => ({
+      ...state,
+      items: event.payload,
+      loading: false,
+    })),
+    on(afternoonEvents.loadedFailure, (event, state) => ({
+      ...state,
+      error: event.payload,
+      loading: false,
+    }))
   ),
   withHooks({
     onInit(store) {
