@@ -11,7 +11,7 @@ import { weatherEvents } from '../../store/weather.events';
 })
 export class DisplayCurrentWeather implements OnInit {
   private readonly weatherStore = inject(WeatherStore);
-  private readonly dispatcher = inject(Dispatcher);
+  //private readonly dispatcher = inject(Dispatcher);
   protected readonly currentWeather = this.weatherStore.currentItem;
   protected readonly loading = this.weatherStore.loading;
 

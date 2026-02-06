@@ -1,5 +1,5 @@
 import { type } from "@ngrx/signals";
-import { eventGroup } from "@ngrx/signals/events";
+import { event, eventGroup } from "@ngrx/signals/events";
 import { Weather } from "../models/weather";
 
 export const weatherEvents = eventGroup({
@@ -9,3 +9,6 @@ export const weatherEvents = eventGroup({
     loadedSuccess: type<Weather>()
   }
 })
+
+export const onFailure = event('Weather display one Page - Load weather failure',
+                              type<Error>());
